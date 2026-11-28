@@ -1,0 +1,61 @@
+#:schema https://json.schemastore.org/any.json
+
+env_files = []
+root = "."
+testdata_dir = "testdata"
+tmp_dir = "tmp"
+
+[build]
+  pre_cmd = ["/Users/henry/go/bin/templ generate"]
+  args_bin = []
+  bin = "./tmp/main"
+  cmd = "go build -o ./tmp/main ./cmd/lbpsearch"
+  delay = 1000
+  entrypoint = ["./tmp/main", "--database-user=lbpsearch", "--database-password=lbpsearch"]
+  # entrypoint for debugging
+  #entrypoint = ["/Users/henry/go/bin/dlv", "exec", "--accept-multiclient", "--log", "--headless", "--listen=:8999", "--api-version", "2", "./tmp/main", "--", "--database-user=lbpsearch", "--database-password=lbpsearch"]
+  exclude_dir = ["assets", "tmp", "build", "vendor", "testdata"]
+  exclude_file = []
+  exclude_regex = ["_test.go"]
+  exclude_unchanged = false
+  follow_symlink = false
+  full_bin = ""
+  ignore_dangerous_root_dir = false
+  include_dir = []
+  include_ext = ["go", "templ", "html"]
+  include_file = []
+  kill_delay = "0s"
+  log = "build-errors.log"
+  poll = false
+  poll_interval = 0
+  post_cmd = []
+  rerun = false
+  rerun_delay = 500
+  send_interrupt = false
+  stop_on_error = false
+
+[color]
+  app = ""
+  build = "yellow"
+  main = "magenta"
+  mode = ""
+  runner = "green"
+  watcher = "cyan"
+
+[log]
+  main_only = false
+  silent = false
+  time = false
+
+[misc]
+  clean_on_exit = false
+
+[proxy]
+  app_port = 8182
+  app_start_timeout = 0
+  enabled = true
+  proxy_port = 8282
+
+[screen]
+  clear_on_rebuild = false
+  keep_scroll = true

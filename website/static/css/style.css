@@ -220,7 +220,8 @@ li {
     width: 50dvw;
 
     margin-right: 0;
-    padding-right: 0;
+    padding-left: 10px;
+    padding-right: 10px;
     font-size: 1.8em;
 }
 
