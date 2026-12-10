@@ -36,7 +36,7 @@ func DownloadArchive(ctx context.Context, backend storage.LevelCacheBackend, req
 		return url, nil
 	}
 
-	logFile, err := os.OpenFile(path.Join(cachePath, "levellogs", id+"-"+requestID+".log"), os.O_WRONLY|os.O_CREATE, 0644)
+	logFile, err := os.OpenFile(path.Join(cachePath, "levellogs", id+"-"+requestID+".log"), os.O_RDWR|os.O_CREATE|os.O_TRUNC, 0644)
 	if err != nil {
 		panic(err)
 	}
@@ -52,7 +52,7 @@ func DownloadArchive(ctx context.Context, backend storage.LevelCacheBackend, req
 		logFile.Seek(0, 0)
 		log, _ := io.ReadAll(logFile)
 		fmt.Println(string(log))
-		if strings.Contains(string(log), "rootLevel is missing from the archive, rip") {
+		if strings.Contains(strings.ToLower(string(log)), "rootlevel is missing") {
 			slog.Error("RootLevel is missing from archive, rip", "id", id)
 			return "", MissingRootLevel
 		}
